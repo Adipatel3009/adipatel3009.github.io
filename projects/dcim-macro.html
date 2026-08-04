@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>16×16 Digital Compute-In-Memory — Aditya Patel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAFAF8;
+    --bg-panel: #F1F0EB;
+    --ink: #15181D;
+    --ink-soft: #565B63;
+    --line: #DEDBD2;
+    --signal: #2C6E8E;
+    --signal-soft: #E4EEF1;
+    --copper: #B8763E;
+    --copper-soft: #F4E9DB;
+    --radius: 3px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--body);
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--signal); color:#fff; }
+  .wrap{ max-width:820px; margin:0 auto; padding:0 32px; }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,250,248,0.9); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{ display:flex; align-items:center; justify-content:space-between; padding:18px 32px; max-width:820px; margin:0 auto; }
+  .logo{ font-family:var(--mono); font-size:14px; letter-spacing:0.02em; display:flex; align-items:center; gap:8px; }
+  .logo .dot{ width:7px; height:7px; border-radius:50%; background:var(--copper); box-shadow:0 0 0 3px var(--copper-soft); }
+  .back{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); }
+  .back:hover{ color:var(--signal); }
+
+  .hero{ padding:64px 32px 40px; border-bottom:1px solid var(--line); }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--signal);
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:1px; background:var(--signal); display:inline-block; }
+  h1{ font-family:var(--display); font-weight:700; font-size:clamp(30px, 5vw, 42px); line-height:1.1; letter-spacing:-0.01em; max-width:18ch; }
+  .summary{ margin-top:16px; font-size:16px; color:var(--ink-soft); max-width:64ch; }
+  .tags{ margin-top:22px; display:flex; gap:8px; flex-wrap:wrap; }
+  .tag{ font-family:var(--mono); font-size:11px; padding:4px 9px; background:var(--signal-soft); color:var(--signal); border-radius:2px; }
+
+  section{ padding:56px 32px; border-bottom:1px solid var(--line); }
+  section .wrap{ max-width:820px; margin:0 auto; padding:0; }
+  h2{ font-family:var(--display); font-size:20px; font-weight:600; letter-spacing:-0.01em; margin-bottom:24px; }
+
+  .gallery{ display:grid; grid-template-columns:1fr; gap:36px; margin:32px 0; }
+  figure{ margin:0; }
+  figure img{ width:100%; display:block; border:1px solid var(--line); border-radius:2px; background:#000; }
+  figcaption{ font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-top:10px; line-height:1.5; }
+
+  .prose p{ font-size:15px; color:var(--ink-soft); max-width:70ch; margin-bottom:16px; }
+  .prose p:last-child{ margin-bottom:0; }
+  h3{ font-family:var(--display); font-size:17px; font-weight:600; letter-spacing:-0.01em; margin:40px 0 14px; }
+  h3:first-child{ margin-top:0; }
+
+  .spec-table{ width:100%; border-collapse:collapse; margin-top:20px; font-family:var(--mono); font-size:13px; }
+  .spec-table th, .spec-table td{ border:1px solid var(--line); padding:10px 14px; text-align:left; }
+  .spec-table th{ background:var(--bg-panel); font-weight:600; color:var(--ink); }
+  .spec-table td:first-child{ font-weight:600; color:var(--ink); background:var(--bg-panel); }
+
+  .placeholder{
+    border:1px dashed var(--line); border-radius:var(--radius); padding:24px;
+    color:var(--ink-soft); font-size:14px; background:var(--bg-panel);
+  }
+
+  footer{ padding:48px 32px; }
+  footer .wrap{ max-width:820px; margin:0 auto; }
+  .fine{ font-family:var(--mono); font-size:11px; color:var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo"><span class="dot"></span>ADITYA / EE.VLSI</div>
+    <a class="back" href="../index.html#projects">← Back to portfolio</a>
+  </div>
+</header>
+
+<section class="hero" style="border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="eyebrow">Project / 002</div>
+    <h1>16×16 Digital Compute-In-Memory</h1>
+    <p class="summary">Tapeout-ready 16×16 DCIM macro for energy-efficient CNN acceleration in TSMC 65nm. Built DRC/LVS-clean 6T SRAM bitcells, NOR-based multiply logic, and PTL adder trees, cutting area 66.67% versus standard full adders, plus a multi-cycle accumulator with 95%+ fault coverage.</p>
+    <div class="tags"><span class="tag">Mixed-Signal</span><span class="tag">SRAM</span><span class="tag">TSMC 65nm</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
+    <h2>Overview</h2>
+    <p>This project designs and verifies an all-digital Compute-in-Memory (CIM) macro built for convolutional neural network multiply-accumulate (MAC) operations. The core is a 16×16 array operating on 1-bit weights and 4-bit activations, with an initial target clock range of 50–100 MHz.</p>
+
+    <h3>Architecture</h3>
+    <p>Weight and activation values are held in separate SRAM banks — a 16×16 weight SRAM and a 16×4 activation SRAM — feeding each column of the array. Every cell multiplies its stored weight against the incoming activation, and each column's partial products are summed by a dedicated adder tree into a per-column accumulator. A controller, driven by control and status registers, sequences the array and pushes the sixteen accumulated results out to a 16×10 output SRAM.</p>
+
+    <div class="gallery">
+      <figure>
+        <img src="../assets/dcim-specs.png" alt="16x16 DCIM architecture block diagram">
+        <figcaption>16x16 DCIM Architecture</figcaption>
+      </figure>
+    </div>
+
+    <h3>Implementation</h3>
+    <p>The CIM core is fully synthesized and latch-based rather than custom-laid-out — each storage element is a standard-cell wrapper around the library's <span style="font-family:var(--mono); font-size:14px;">LHCNQD1</span> latch, keeping the design portable through a standard synthesis and APR flow instead of a full custom transistor-level layout.</p>
+
+    <div class="gallery">
+      <figure>
+        <img src="../assets/dcim-latch-code.png" alt="Verilog latch wrapper module wrapping the LHCNQD1 standard cell latch">
+        <figcaption>Synthesizable Latch Wrapper — dcim_latch_cell wraps the LHCNQD1 standard cell</figcaption>
+      </figure>
+    </div>
+
+    <h3>Physical Design</h3>
+    <p>Past synthesis, the macro moved through place-and-route with dedicated power grid planning, clock tree synthesis, and full signal routing across the array. The final routed layout closes at 51,437 µm² — a significant jump from the 19,163 µm² synthesis estimate, reflecting the area that routing, buffering, and grid overhead add once the design leaves synthesis and enters physical implementation.</p>
+
+    <div class="gallery">
+      <figure>
+        <img src="../assets/power-grids.png" alt="Power grid layout">
+        <figcaption>Power Grids</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/cts.png" alt="Clock tree synthesis layout">
+        <figcaption>CTS</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/signal-routing.png" alt="Signal routing layout">
+        <figcaption>Signal Routing</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/full-module.png" alt="16x16 DCIM macro full layout">
+        <figcaption>16x16 DCIM Macro Layout with an area of 51,437 µm²</figcaption>
+      </figure>
+    </div>
+
+    <h3>Results</h3>
+    <p>Timing closed at 500 MHz at both synthesis and post-APR sign-off. Power rose from 5.393 mW at synthesis to 19.37 mW post-APR, and area grew from 19,163 µm² to 51,437 µm², as parasitics, routing, and grid overhead were introduced through place-and-route.</p>
+
+    <table class="spec-table">
+      <thead>
+        <tr><th></th><th>Synthesis</th><th>Post-APR</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Clock</td><td>500 MHz</td><td>500 MHz</td></tr>
+        <tr><td>Power</td><td>5.393 mW</td><td>19.37 mW</td></tr>
+        <tr><td>Area</td><td>19,163 µm²</td><td>51,437 µm²</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="fine">© 2026 Aditya Patel</span>
+  </div>
+</footer>
+
+</body>
+</html>

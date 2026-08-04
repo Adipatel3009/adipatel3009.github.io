@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NS-SAR PCB: Mixed-Signal SMD Design — Aditya Patel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAFAF8;
+    --bg-panel: #F1F0EB;
+    --ink: #15181D;
+    --ink-soft: #565B63;
+    --line: #DEDBD2;
+    --signal: #2C6E8E;
+    --signal-soft: #E4EEF1;
+    --copper: #B8763E;
+    --copper-soft: #F4E9DB;
+    --radius: 3px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--body);
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--signal); color:#fff; }
+  .wrap{ max-width:820px; margin:0 auto; padding:0 32px; }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,250,248,0.9); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{ display:flex; align-items:center; justify-content:space-between; padding:18px 32px; max-width:820px; margin:0 auto; }
+  .logo{ font-family:var(--mono); font-size:14px; letter-spacing:0.02em; display:flex; align-items:center; gap:8px; }
+  .logo .dot{ width:7px; height:7px; border-radius:50%; background:var(--copper); box-shadow:0 0 0 3px var(--copper-soft); }
+  .back{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); }
+  .back:hover{ color:var(--signal); }
+
+  .hero{ padding:64px 32px 40px; border-bottom:1px solid var(--line); }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--signal);
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:1px; background:var(--signal); display:inline-block; }
+  h1{ font-family:var(--display); font-weight:700; font-size:clamp(30px, 5vw, 42px); line-height:1.1; letter-spacing:-0.01em; max-width:20ch; }
+  .summary{ margin-top:16px; font-size:16px; color:var(--ink-soft); max-width:64ch; }
+  .tags{ margin-top:22px; display:flex; gap:8px; flex-wrap:wrap; }
+  .tag{ font-family:var(--mono); font-size:11px; padding:4px 9px; background:var(--signal-soft); color:var(--signal); border-radius:2px; }
+
+  section{ padding:56px 32px; border-bottom:1px solid var(--line); }
+  section .wrap{ max-width:820px; margin:0 auto; padding:0; }
+  h2{ font-family:var(--display); font-size:20px; font-weight:600; letter-spacing:-0.01em; margin-bottom:24px; }
+
+  .gallery{ display:grid; grid-template-columns:1fr; gap:36px; margin:32px 0; }
+  figure{ margin:0; }
+  figure img{ width:100%; display:block; border:1px solid var(--line); border-radius:2px; background:#fff; }
+  figcaption{ font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-top:10px; line-height:1.5; }
+
+  .prose p{ font-size:15px; color:var(--ink-soft); max-width:70ch; margin-bottom:16px; }
+  .prose p:last-child{ margin-bottom:0; }
+  .prose ul{ margin:0 0 16px 20px; max-width:70ch; }
+  .prose li{ font-size:15px; color:var(--ink-soft); margin-bottom:8px; }
+  h3{ font-family:var(--display); font-size:17px; font-weight:600; letter-spacing:-0.01em; margin:40px 0 14px; }
+  h3:first-child{ margin-top:0; }
+
+  .note{
+    border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px;
+    background:var(--bg-panel); font-size:14px; color:var(--ink-soft); margin:24px 0;
+  }
+  .note strong{ color:var(--ink); }
+
+  .repo-link{
+    font-family:var(--mono); font-size:13px; color:var(--signal);
+    border-bottom:1px solid var(--signal); display:inline-block; margin-top:8px;
+  }
+
+  footer{ padding:48px 32px; }
+  footer .wrap{ max-width:820px; margin:0 auto; }
+  .fine{ font-family:var(--mono); font-size:11px; color:var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo"><span class="dot"></span>ADITYA / EE.VLSI</div>
+    <a class="back" href="../index.html#projects">← Back to portfolio</a>
+  </div>
+</header>
+
+<section class="hero" style="border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="eyebrow">Project / 003</div>
+    <h1>NS-SAR PCB: Mixed-Signal SMD Design</h1>
+    <p class="summary">A hands-on dive into mixed-signal PCB design using surface-mount components — new territory that's meant a steep, deliberate learning curve. Independently developed a CORDIC reference model in Python to serve as the golden reference for the RTL CORDIC implementation in SystemVerilog.</p>
+    <div class="tags"><span class="tag">Mixed-Signal PCB</span><span class="tag">CORDIC</span><span class="tag">Python</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
+    <h2>Goals</h2>
+    <p>The project's overall goal is to design and verify a mixed-signal PCB built around an NS-SAR ADC and a Sigma-Delta DAC path, with the digital and analog sides tied together through a shared SPI register interface. The verification plan mixes RTL for the digital blocks with SystemVerilog Real Number Models (SV-RNM) standing in for the analog blocks — a capacitor array, sample-and-hold amplifier, and anti-aliasing filter — with UVM agents driving SPI transactions on both the DAC and ADC sides to exercise the full loop.</p>
+
+    <div class="gallery">
+      <figure>
+        <img src="../assets/ns-sar-verification-arch.png" alt="Top-level verification architecture with DAC path (SPI slave, DAC registers, CORDIC sine path, delta-sigma modulator), ADC RTL, and PCB SV-RNM analog models">
+        <figcaption>Top-level verification architecture — DAC path with CORDIC sine generation, ADC RTL, and PCB SV-RNM behavioral models, driven by SPI UVM agents.</figcaption>
+      </figure>
+    </div>
+
+    <h3>My Contribution So Far</h3>
+    <p>My work has been scoped to one piece of that diagram: the CORDIC block in the DAC's sine-generation path. I built a Python golden reference model, using NumPy and Matplotlib to implement and visualize the CORDIC rotation algorithm, and a matching SystemVerilog RTL implementation that the golden model is used to verify against. The rest of the architecture above — the SPI register interfaces, the delta-sigma modulator, the ADC state machine, and the PCB's SV-RNM analog models — represents where the project is headed, not work I've personally completed.</p>
+
+    <a class="repo-link" href="https://codax2000.github.io/ns-sar-pcb/index.html" target="_blank" rel="noopener">View the repository →</a>
+
+    <div class="note"><strong>A note on scope:</strong> this is a learning project — I joined it to get hands-on experience with mixed-signal PCB design and SMD components, both areas I hadn't worked with much before. It's early-stage and ongoing, and the goals above describe the project's overall direction, not a claim that all of it is built or verified yet.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="fine">© 2026 Aditya Patel</span>
+  </div>
+</footer>
+
+</body>
+</html>
