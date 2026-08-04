@@ -62,6 +62,8 @@
   figure{ margin:0; }
   figure img{ width:100%; display:block; border:1px solid var(--line); border-radius:2px; background:#000; }
   figcaption{ font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-top:10px; line-height:1.5; }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:70%; margin:0 auto; }
+  @media (max-width:700px){ .row2{ grid-template-columns:1fr; max-width:100%; } }
 
   .prose p{ font-size:15px; color:var(--ink-soft); max-width:70ch; margin-bottom:16px; }
   .prose p:last-child{ margin-bottom:0; }
@@ -96,8 +98,8 @@
   <div class="wrap">
     <div class="eyebrow">Project / 002</div>
     <h1>16×16 Digital Compute-In-Memory</h1>
-    <p class="summary">Tapeout-ready 16×16 DCIM macro for energy-efficient CNN acceleration in TSMC 65nm. Built DRC/LVS-clean 6T SRAM bitcells, NOR-based multiply logic, and PTL adder trees, cutting area 66.67% versus standard full adders, plus a multi-cycle accumulator with 95%+ fault coverage.</p>
-    <div class="tags"><span class="tag">Mixed-Signal</span><span class="tag">SRAM</span><span class="tag">TSMC 65nm</span></div>
+    <p class="summary">A 16×16 Compute-in-Memory (CIM) macro for CNN MAC acceleration, implemented entirely in digital RTL and taken through a standard synthesis-to-APR flow — no custom transistor-level layout. Storage is handled by synthesizable latch cells rather than a custom-designed 6T SRAM bitcell, with multiply-accumulate logic described and synthesized directly from RTL.</p>
+    <div class="tags"><span class="tag">Digital CIM</span><span class="tag">RTL Design</span><span class="tag">Synthesis &amp; APR</span></div>
   </div>
 </section>
 
@@ -111,20 +113,13 @@
 
     <div class="gallery">
       <figure>
-        <img src="../assets/dcim-specs.png" alt="16x16 DCIM architecture block diagram">
+        <img src="../assets/dcim-architecture-clean.png" alt="16x16 DCIM architecture block diagram">
         <figcaption>16x16 DCIM Architecture</figcaption>
       </figure>
     </div>
 
     <h3>Implementation</h3>
-    <p>The CIM core is fully synthesized and latch-based rather than custom-laid-out — each storage element is a standard-cell wrapper around the library's <span style="font-family:var(--mono); font-size:14px;">LHCNQD1</span> latch, keeping the design portable through a standard synthesis and APR flow instead of a full custom transistor-level layout.</p>
-
-    <div class="gallery">
-      <figure>
-        <img src="../assets/dcim-latch-code.png" alt="Verilog latch wrapper module wrapping the LHCNQD1 standard cell latch">
-        <figcaption>Synthesizable Latch Wrapper — dcim_latch_cell wraps the LHCNQD1 standard cell</figcaption>
-      </figure>
-    </div>
+    <p>The CIM core is fully synthesized and latch-based rather than custom-laid-out — each storage element is a standard-cell latch wrapper, keeping the design portable through a standard synthesis and APR flow instead of a full custom transistor-level layout.</p>
 
     <h3>Physical Design</h3>
     <p>Past synthesis, the macro moved through place-and-route with dedicated power grid planning, clock tree synthesis, and full signal routing across the array. The final routed layout closes at 51,437 µm² — a significant jump from the 19,163 µm² synthesis estimate, reflecting the area that routing, buffering, and grid overhead add once the design leaves synthesis and enters physical implementation.</p>
@@ -145,6 +140,24 @@
       <figure>
         <img src="../assets/full-module.png" alt="16x16 DCIM macro full layout">
         <figcaption>16x16 DCIM Macro Layout with an area of 51,437 µm²</figcaption>
+      </figure>
+    </div>
+
+    <h3>DFT Verification</h3>
+    <div class="gallery">
+      <div class="row2">
+        <figure>
+          <img src="../assets/dft-weights-hex.png" alt="test0_weights.hex test vector file">
+          <figcaption>test0_weights.hex — DCIM weight test vector</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/dft-activations-hex.png" alt="test0_activations.hex test vector file">
+          <figcaption>test0_activations.hex — DCIM activation test vector</figcaption>
+        </figure>
+      </div>
+      <figure>
+        <img src="../assets/dft-waveform.png" alt="Waveform showing static_wdata_group_mux matching the weight and activation test vectors">
+        <figcaption>Waveform verifying static_wdata_group_mux against the weight/activation test vectors</figcaption>
       </figure>
     </div>
 

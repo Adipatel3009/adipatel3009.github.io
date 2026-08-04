@@ -113,36 +113,6 @@
       </figure>
     </div>
 
-    <h3>Verification &amp; Maximum Frequency</h3>
-    <p>Functional correctness was verified by running a full Fibonacci sequence computation through the processor and checking the output against the expected sequence on every clock edge. Maximum operating frequency was found empirically rather than assumed: starting from a 1 ns clock period — too fast for the design to complete the sequence correctly — the period was incremented in 1 ns steps until every operation across the datapath finished successfully. 5 ns turned out to be the fastest period at which the full sequence ran correctly, putting the maximum frequency at 1/5ns = <strong style="color:var(--ink);">200 MHz</strong>.</p>
-
-    <div class="gallery">
-      <figure>
-        <img src="../assets/fibonacci-sequence.png" alt="Fibonacci sequence waveform test on the processor">
-        <figcaption>Figure 2: Fibonacci Sequence tested on the processor</figcaption>
-      </figure>
-    </div>
-
-    <h3>Datapath &amp; Layout</h3>
-    <p>The datapath ties the register file and ALU together with the instruction and data memories, while the PC and controller/decoder handle instruction fetch and control-signal generation for the rest of the chip.</p>
-
-    <div class="gallery">
-      <div class="row3">
-        <figure>
-          <img src="../assets/datapath.png" alt="Datapath layout: PC, Controller, Register File, ALU, IMEM, DMEM">
-          <figcaption>Figure 3: Datapath</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/pc.png" alt="Program counter layout">
-          <figcaption>Figure 4: PC</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/decoder.png" alt="Controller and decoder layout">
-          <figcaption>Figure 5: Controller/Decoder</figcaption>
-        </figure>
-      </div>
-    </div>
-
     <h3>Floorplanning</h3>
     <p>The final design closes at 162 µm × 200 µm. Most of the vertical height comes from the stacked DMEM and IMEM blocks — the PC, datapath, and controller occupy comparatively little height next to the memory macros. An alternative floorplan, placing IMEM above the datapath and PC above DMEM, was considered but ultimately avoided: it would have meaningfully lengthened routing, raising the risk of DRC antenna violations, increasing capacitive coupling, and adding delay from higher wire resistance and capacitance.</p>
 
@@ -150,6 +120,16 @@
       <figure>
         <img src="../assets/microprocessor.png" alt="Fully connected 16-bit microprocessor layout">
         <figcaption>Figure 6: Fully connected 16-bit microprocessor</figcaption>
+      </figure>
+    </div>
+
+    <h3>Verification &amp; Maximum Frequency</h3>
+    <p>Functional correctness was verified by running a full Fibonacci sequence computation through the processor and checking the output against the expected sequence on every clock edge. Maximum operating frequency was found empirically rather than assumed: starting from a 1 ns clock period — too fast for the design to complete the sequence correctly — the period was incremented in 1 ns steps until every operation across the datapath finished successfully. 5 ns turned out to be the fastest period at which the full sequence ran correctly, putting the maximum frequency at 1/5ns = <strong style="color:var(--ink);">200 MHz</strong>.</p>
+
+    <div class="gallery">
+      <figure>
+        <img src="../assets/fibonacci-sequence.png" alt="Fibonacci sequence waveform test on the processor">
+        <figcaption>Figure 2: Fibonacci Sequence tested on the processor</figcaption>
       </figure>
     </div>
 

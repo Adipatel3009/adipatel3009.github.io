@@ -17,6 +17,8 @@
     --signal-soft: #E4EEF1;
     --copper: #B8763E;      /* bond-wire / pad copper */
     --copper-soft: #F4E9DB;
+    --maize: #FFCB05;       /* Michigan accent, used sparingly */
+    --michigan-blue: #00274C;
     --radius: 3px;
     --display: 'Space Grotesk', sans-serif;
     --body: 'Inter', sans-serif;
@@ -129,6 +131,21 @@
   h2{ font-family:var(--display); font-size:28px; font-weight:600; letter-spacing:-0.01em; }
 
   /* ---------- about ---------- */
+  #about{ position:relative; overflow:hidden; }
+  #about::before{
+    content:'M';
+    position:absolute; right:-50px; top:-70px;
+    font-family:var(--display); font-weight:700; font-size:440px; line-height:1;
+    color:var(--michigan-blue); opacity:0.045;
+    z-index:0; pointer-events:none; user-select:none;
+    -webkit-mask-image:linear-gradient(to bottom, black, transparent 88%);
+    mask-image:linear-gradient(to bottom, black, transparent 88%);
+  }
+  #about .wrap{ position:relative; z-index:1; }
+  .um-rule{
+    width:36px; height:3px; margin-bottom:18px; border-radius:2px;
+    background:linear-gradient(90deg, var(--maize) 50%, var(--michigan-blue) 50%);
+  }
   .about-grid{ display:grid; grid-template-columns:1.4fr 1fr; gap:48px; }
   .about-grid p{ color:var(--ink-soft); margin-bottom:14px; font-size:15px; }
   .about-grid p:first-child{ color:var(--ink); font-size:17px; }
@@ -244,6 +261,7 @@
 <section id="about">
   <div class="wrap">
     <div class="section-head"><span class="section-num">01</span><h2>About</h2></div>
+    <div class="um-rule"></div>
     <div class="about-grid">
       <div>
         <p>I'm a senior at the University of Michigan studying Electrical Engineering on the Digital IC Design and VLSI track, taking graduate- and MDP-level coursework alongside the standard curriculum.</p>
@@ -314,15 +332,15 @@
         <div class="pn">PROJECT / 001</div>
         <h3>16×16 CGRA-Based Accelerator</h3>
         <p>Reconfigurable 16×16 CGRA with mesh interconnect, scan-chain bitstreaming, and full CTS/floorplanning. Added DVFS with voltage islands and hierarchical clock gating for power savings, and validated custom blocks like level shifters via gate-level HSPICE simulation.</p>
-        <div class="tags"><span class="tag">RTL Design</span><span class="tag">DVFS</span><span class="tag">HSPICE</span></div>
+        <div class="tags"><span class="tag">DVFS</span><span class="tag">GALS</span><span class="tag">RTL Design</span><span class="tag">Synthesis</span><span class="tag">CTS</span><span class="tag">P&amp;R</span><span class="tag">Timing Closure</span><span class="tag">HSPICE</span></div>
         <span class="link">View project details →</span>
       </a>
 
       <a class="card" href="projects/dcim-macro.html">
         <div class="pn">PROJECT / 002</div>
         <h3>16×16 Digital Compute-In-Memory</h3>
-        <p>Tapeout-ready 16×16 DCIM macro for energy-efficient CNN acceleration in TSMC 65nm. Built DRC/LVS-clean 6T SRAM bitcells, NOR-based multiply logic, and PTL adder trees, cutting area 66.67% versus standard full adders, plus a multi-cycle accumulator with 95%+ fault coverage.</p>
-        <div class="tags"><span class="tag">Mixed-Signal</span><span class="tag">SRAM</span><span class="tag">TSMC 65nm</span></div>
+        <p>A 16×16 Compute-in-Memory (CIM) macro for CNN MAC acceleration, implemented entirely in digital RTL and taken through a standard synthesis-to-APR flow — no custom transistor-level layout. Storage is handled by synthesizable latch cells rather than a custom-designed 6T SRAM bitcell, with multiply-accumulate logic described and synthesized directly from RTL.</p>
+        <div class="tags"><span class="tag">Digital CIM</span><span class="tag">RTL Design</span><span class="tag">Synthesis &amp; APR</span></div>
         <span class="link">View project details →</span>
       </a>
 

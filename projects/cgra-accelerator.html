@@ -59,8 +59,9 @@
   h2{ font-family:var(--display); font-size:20px; font-weight:600; letter-spacing:-0.01em; margin-bottom:24px; }
 
   .gallery{ display:grid; grid-template-columns:1fr; gap:36px; margin:32px 0; }
-  figure{ margin:0; }
-  figure img{ width:100%; display:block; border:1px solid var(--line); border-radius:2px; background:#000; }
+  figure{ margin:0; text-align:center; }
+  figure img{ width:66%; max-width:66%; height:auto; display:inline-block; border:1px solid var(--line); border-radius:2px; background:#000; }
+  figure.small img{ width:38%; max-width:38%; height:auto; }
   figcaption{ font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-top:10px; line-height:1.5; }
 
   .prose p{ font-size:15px; color:var(--ink-soft); max-width:70ch; margin-bottom:16px; }
@@ -92,7 +93,7 @@
     <div class="eyebrow">Project / 001</div>
     <h1>16×16 CGRA-Based Accelerator</h1>
     <p class="summary">Reconfigurable 16×16 CGRA with mesh interconnect, scan-chain bitstreaming, and full CTS/floorplanning. Added DVFS with voltage islands and hierarchical clock gating for power savings, and validated custom blocks like level shifters via gate-level HSPICE simulation.</p>
-    <div class="tags"><span class="tag">RTL Design</span><span class="tag">DVFS</span><span class="tag">HSPICE</span></div>
+    <div class="tags"><span class="tag">DVFS</span><span class="tag">GALS</span><span class="tag">RTL Design</span><span class="tag">Synthesis</span><span class="tag">CTS</span><span class="tag">P&amp;R</span><span class="tag">Timing Closure</span><span class="tag">HSPICE</span></div>
   </div>
 </section>
 
@@ -103,27 +104,30 @@
 
     <div class="gallery">
       <figure>
-        <img src="../assets/2x2cgra.png" alt="2x2 CGRA Accelerator layout with DVFS, Switch, PMOS headers, and Level Shifters">
-        <figcaption>2x2 CGRA Accelerator with DVFS, Switch, PMOS headers, and Level Shifters</figcaption>
-      </figure>
-      <figure>
         <img src="../assets/cgra-architectural-flow.png" alt="2x2 CGRA architectural flow diagram">
         <figcaption>2x2 CGRA Architectural Flow</figcaption>
       </figure>
       <figure>
-        <img src="../assets/switch.png" alt="Switch layout, 150 by 150 microns">
-        <figcaption>Switch Layout. 150 µm × 150 µm.</figcaption>
+        <img src="../assets/2x2cgra.png" alt="2x2 CGRA Accelerator layout with DVFS, Switch, PMOS headers, and Level Shifters">
+        <figcaption>2x2 CGRA Accelerator with DVFS, Switch, PMOS headers, and Level Shifters</figcaption>
       </figure>
     </div>
 
     <h3>GALS — Globally Asynchronous, Locally Synchronous</h3>
     <p>GALS raised the architectural complexity substantially: rather than a single clock distributed across the array, every tile runs on its own clock, generated locally by a ring oscillator. Tiles run at 240 MHz, while the switch fabric runs considerably faster, at 312.5 MHz, so routing decisions don't bottleneck compute. Bridging the two clock domains required synchronizers at every tile–switch boundary, verified to hold correct handshaking across the frequency mismatch.</p>
 
+    <div class="gallery">
+      <figure>
+        <img src="../assets/switch.png" alt="Switch layout, 150 by 150 microns">
+        <figcaption>Switch Layout. 150 µm × 150 µm.</figcaption>
+      </figure>
+    </div>
+
     <h3>DVFS — Dynamic Voltage and Frequency Scaling</h3>
     <p>DVFS was added to cut power consumption, but it introduced its own routing and sequencing problems. With two separate power grids now feeding the array, every compute tile needed both routed to it cleanly. The bigger challenge was ordering: voltage and frequency have to transition in a specific sequence to avoid metastability, and the two supply voltages could never overlap. Enforcing that ordering proved more difficult than expected.</p>
 
     <div class="gallery">
-      <figure>
+      <figure class="small">
         <img src="../assets/ring-osc.png" alt="Ring oscillator and frequency divider block diagram for DVFS clock generation">
         <figcaption>Ring Oscillator and Frequency Divider for DVFS Clock Generation</figcaption>
       </figure>
